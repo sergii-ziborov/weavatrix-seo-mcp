@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "weavatrix-seo": {
+      "type": "stdio",
+      "command": "weavatrix-seo-mcp",
+      "args": []
+    }
+  }
+}
