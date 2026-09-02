@@ -3,9 +3,10 @@
 [![crates.io](https://img.shields.io/crates/v/weavatrix-seo-mcp.svg)](https://crates.io/crates/weavatrix-seo-mcp)
 [![npm](https://img.shields.io/npm/v/weavatrix-seo.svg)](https://www.npmjs.com/package/weavatrix-seo)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![MSRV](https://img.shields.io/badge/MSRV-1.88-blue.svg)](Cargo.toml)
 
-Bounded **MCP** host for [Weavatrix SEO](https://github.com/Weavatrix/weavatrix-seo). Transport is [mcport](https://github.com/Weavatrix/mcport). The engine stays read-only. This repo is the installable agent surface; crawl, graph, and rules live in `weavatrix-seo`.
+Bounded **MCP host** for [Weavatrix SEO](https://github.com/Weavatrix/weavatrix-seo). Transport is [mcport](https://github.com/Weavatrix/mcport).
+
+**This is not a separate product.** `weavatrix-seo mcp` (CLI) and `weavatrix-seo-mcp` (this binary / npm bin) are the same host: 15 tools, no shell, paths inside `--allow-root`.
 
 ```bash
 cargo install weavatrix-seo-mcp --locked
@@ -13,23 +14,59 @@ npm install -g weavatrix-seo
 weavatrix-seo-mcp --allow-root PATH
 ```
 
-From this checkout or git:
+### Claude Code
 
 ```bash
-cargo install --path . --locked
-cargo install --git https://github.com/Weavatrix/weavatrix-seo-mcp --locked
+claude mcp add weavatrix-seo -- npx -y weavatrix-seo mcp --allow-root .
 ```
 
-`weavatrix-seo mcp` in the CLI is the same host. The npm package launches this binary as `weavatrix-seo-mcp`.
+### Codex
 
-Paths a tool accepts are confined to `--allow-root` (cwd when omitted). Missing evidence is `unmeasured`, never green.
+```toml
+[mcp_servers.weavatrix-seo]
+command = "npx"
+args = ["-y", "weavatrix-seo", "mcp", "--allow-root", "."]
+```
 
-`0.6.1` is Precision & Surface Contracts. Strong conclusions name a method, authority, scope, and evidence.
+### Cursor
 
-## Tools
+```json
+{
+  "mcpServers": {
+    "weavatrix-seo": {
+      "command": "npx",
+      "args": ["-y", "weavatrix-seo", "mcp", "--allow-root", "."]
+    }
+  }
+}
+```
 
-`seo_inventory`, `seo_audit`, `seo_opportunities`, `seo_plan`, `seo_compare`, `seo_links`, `seo_vectors`, `seo_diff`, `seo_gate`, `seo_explain`, `seo_observations`, `seo_query`, `seo_retrieve`, `seo_similar`, `seo_chunks`.
+## Tools (15)
 
-## License
+| Tool | Purpose |
+|---|---|
+| `seo_inventory` | Search surface inventory |
+| `seo_audit` | Findings by axis / severity / authority |
+| `seo_opportunities` | Construction gaps |
+| `seo_plan` | Architecture plan + Refactor handoff |
+| `seo_compare` | Public competitor structural gaps |
+| `seo_links` | Directed internal-link recommendations |
+| `seo_vectors` | Lexical page vectors |
+| `seo_diff` | Snapshot delta |
+| `seo_gate` | CI verdict |
+| `seo_explain` | Evidence chain |
+| `seo_observations` | GSC / logs / citations |
+| `seo_query` | Bounded DSL |
+| `seo_retrieve` | Candidate pages |
+| `seo_similar` | Pages like a URL |
+| `seo_chunks` | Answering chunks |
 
-MIT. See [LICENSE](LICENSE).
+```json
+{ "name": "seo_audit", "arguments": { "site": "https://example.com", "max_pages": 80 } }
+```
+
+```json
+{ "name": "seo_query", "arguments": { "site": "https://example.com", "q": "FROM urls WHERE inbound_links = 0 AND indexable = true LIMIT 20" } }
+```
+
+MCP crawls are public-only. Missing evidence is `unmeasured`. Full contract: [weavatrix-seo](https://github.com/Weavatrix/weavatrix-seo). MIT.
